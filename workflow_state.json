@@ -1,0 +1,32 @@
+{
+  "agents": {
+    "atherion_orchestrator": {
+      "agent_id": "699aca4a06cd1ed2fd6cb558",
+      "type": "manager"
+    },
+    "emerald_tablet_agent": {
+      "agent_id": "699aca31cb8328ece9449325",
+      "type": "sub-agent",
+      "rag_id": "699aca01e12ce16820313d96",
+      "rag_name": "emeraldtabletkbs2t2"
+    },
+    "enoch_agent": {
+      "agent_id": "699aca316e78cf0fca62a1fb",
+      "type": "sub-agent",
+      "rag_id": "699aca01e12ce16820313d98",
+      "rag_name": "enochkbznok"
+    },
+    "codex_gigas_agent": {
+      "agent_id": "699aca31085cc6c072ca8f10",
+      "type": "sub-agent",
+      "rag_id": "699aca01e12ce16820313d9a",
+      "rag_name": "codexgigaskbi4q4"
+    },
+    "voynich_glyph_agent": {
+      "agent_id": "699aca31c99819da2ef3fb4b",
+      "type": "sub-agent",
+      "rag_id": "699aca02e12ce16820313d9c",
+      "rag_name": "voynichmanuscriptkbo6v7"
+    }
+  }
+}

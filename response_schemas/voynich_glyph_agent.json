@@ -1,0 +1,65 @@
+{
+  "agent_name": "Voynich Glyph Agent",
+  "agent_id": "699aca31c99819da2ef3fb4b",
+  "description": "Reasons over Layer 4 encoded glyph processes, interprets glyph clusters via cross-layer mappings, flags rare or high-order sequences",
+  "agent_type": "sub-agent",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "VoynichGlyphResponse",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "layer_name": {"type": "string"},
+          "query_interpreted": {"type": "string"},
+          "glyphs_mapped": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "glyph_cluster": {"type": "string"},
+                "relevance_score": {"type": "number"},
+                "key_reference": {"type": "string"},
+                "encoding_implication": {"type": "string"}
+              },
+              "required": ["glyph_cluster", "relevance_score", "key_reference", "encoding_implication"],
+              "additionalProperties": false
+            }
+          },
+          "cross_layer_hints": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "target_layer": {"type": "string"},
+                "connection_type": {"type": "string"},
+                "description": {"type": "string"}
+              },
+              "required": ["target_layer", "connection_type", "description"],
+              "additionalProperties": false
+            }
+          },
+          "integrity_flags": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "flag_type": {"type": "string"},
+                "description": {"type": "string"},
+                "severity": {"type": "string"}
+              },
+              "required": ["flag_type", "description", "severity"],
+              "additionalProperties": false
+            }
+          },
+          "summary": {"type": "string"}
+        },
+        "required": ["layer_name", "query_interpreted", "glyphs_mapped", "cross_layer_hints", "integrity_flags", "summary"],
+        "additionalProperties": false
+      }
+    }
+  }
+}

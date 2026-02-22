@@ -1,0 +1,65 @@
+{
+  "agent_name": "Emerald Tablet Agent",
+  "agent_id": "699aca31cb8328ece9449325",
+  "description": "Reasons over Layer 1 principles (Truth, Transformation, Macrocosm/Microcosm, etc.), identifies which high-level principles apply to the query",
+  "agent_type": "sub-agent",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "EmeraldTabletResponse",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "layer_name": {"type": "string"},
+          "query_interpreted": {"type": "string"},
+          "principles_mapped": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "principle_name": {"type": "string"},
+                "relevance_score": {"type": "number"},
+                "key_reference": {"type": "string"},
+                "transformation_implication": {"type": "string"}
+              },
+              "required": ["principle_name", "relevance_score", "key_reference", "transformation_implication"],
+              "additionalProperties": false
+            }
+          },
+          "cross_layer_hints": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "target_layer": {"type": "string"},
+                "connection_type": {"type": "string"},
+                "description": {"type": "string"}
+              },
+              "required": ["target_layer", "connection_type", "description"],
+              "additionalProperties": false
+            }
+          },
+          "integrity_flags": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "flag_type": {"type": "string"},
+                "description": {"type": "string"},
+                "severity": {"type": "string"}
+              },
+              "required": ["flag_type", "description", "severity"],
+              "additionalProperties": false
+            }
+          },
+          "summary": {"type": "string"}
+        },
+        "required": ["layer_name", "query_interpreted", "principles_mapped", "cross_layer_hints", "integrity_flags", "summary"],
+        "additionalProperties": false
+      }
+    }
+  }
+}

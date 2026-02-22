@@ -1,0 +1,78 @@
+{
+  "agent_name": "Atherion Orchestrator",
+  "agent_id": "699aca4a06cd1ed2fd6cb558",
+  "description": "Coordinates all layer sub-agents, routes developer queries, aggregates cross-layer results, resolves alignment chains, and flags constraint violations",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "analysis_mode": "string",
+    "query": "string",
+    "alignment_chain": [
+      {
+        "from_layer": "string",
+        "to_layer": "string",
+        "connection_type": "string",
+        "strength": "number",
+        "description": "string"
+      }
+    ],
+    "layer_results": [
+      {
+        "layer_name": "string",
+        "summary": "string",
+        "key_findings": [
+          "string"
+        ],
+        "status": "string"
+      }
+    ],
+    "constraint_flags": [
+      {
+        "flag_type": "string",
+        "description": "string",
+        "severity": "string",
+        "affected_layers": [
+          "string"
+        ]
+      }
+    ],
+    "overall_coherence_score": "number",
+    "unified_summary": "string"
+  },
+  "example_response": {
+    "analysis_mode": "sample string",
+    "query": "sample string",
+    "alignment_chain": [
+      {
+        "from_layer": "sample string",
+        "to_layer": "sample string",
+        "connection_type": "sample string",
+        "strength": 0,
+        "description": "sample string"
+      }
+    ],
+    "layer_results": [
+      {
+        "layer_name": "sample string",
+        "summary": "sample string",
+        "key_findings": [
+          "sample string"
+        ],
+        "status": "sample string"
+      }
+    ],
+    "constraint_flags": [
+      {
+        "flag_type": "sample string",
+        "description": "sample string",
+        "severity": "sample string",
+        "affected_layers": [
+          "sample string"
+        ]
+      }
+    ],
+    "overall_coherence_score": 0,
+    "unified_summary": "sample string"
+  }
+}

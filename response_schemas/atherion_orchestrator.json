@@ -1,0 +1,69 @@
+{
+  "agent_name": "Atherion Orchestrator",
+  "agent_id": "699aca4a06cd1ed2fd6cb558",
+  "description": "Coordinates all layer sub-agents, routes developer queries, aggregates cross-layer results, resolves alignment chains, and flags constraint violations",
+  "agent_type": "manager",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "AtherionOrchestratorResponse",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "analysis_mode": {"type": "string"},
+          "query": {"type": "string"},
+          "alignment_chain": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "from_layer": {"type": "string"},
+                "to_layer": {"type": "string"},
+                "connection_type": {"type": "string"},
+                "strength": {"type": "number"},
+                "description": {"type": "string"}
+              },
+              "required": ["from_layer", "to_layer", "connection_type", "strength", "description"],
+              "additionalProperties": false
+            }
+          },
+          "layer_results": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "layer_name": {"type": "string"},
+                "summary": {"type": "string"},
+                "key_findings": {"type": "array", "items": {"type": "string"}},
+                "status": {"type": "string"}
+              },
+              "required": ["layer_name", "summary", "key_findings", "status"],
+              "additionalProperties": false
+            }
+          },
+          "constraint_flags": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "flag_type": {"type": "string"},
+                "description": {"type": "string"},
+                "severity": {"type": "string"},
+                "affected_layers": {"type": "array", "items": {"type": "string"}}
+              },
+              "required": ["flag_type", "description", "severity", "affected_layers"],
+              "additionalProperties": false
+            }
+          },
+          "overall_coherence_score": {"type": "number"},
+          "unified_summary": {"type": "string"}
+        },
+        "required": ["analysis_mode", "query", "alignment_chain", "layer_results", "constraint_flags", "overall_coherence_score", "unified_summary"],
+        "additionalProperties": false
+      }
+    }
+  }
+}

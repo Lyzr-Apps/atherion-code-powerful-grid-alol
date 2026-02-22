@@ -1,0 +1,22 @@
+{
+  "nodes": [
+    {"id": "input_node", "type": "Input", "label": "Developer Query", "nodeCategory": "input"},
+    {"id": "manager_agent", "type": "Agent", "label": "Atherion Orchestrator", "nodeCategory": "agent"},
+    {"id": "emerald_agent", "type": "Agent", "label": "Emerald Tablet Agent", "nodeCategory": "agent"},
+    {"id": "enoch_agent", "type": "Agent", "label": "Enoch Agent", "nodeCategory": "agent"},
+    {"id": "codex_agent", "type": "Agent", "label": "Codex Gigas Agent", "nodeCategory": "agent"},
+    {"id": "voynich_agent", "type": "Agent", "label": "Voynich Glyph Agent", "nodeCategory": "agent"},
+    {"id": "output_node", "type": "Output", "label": "Unified Analysis Result", "nodeCategory": "end"}
+  ],
+  "edges": [
+    {"source": "input_node", "target": "manager_agent"},
+    {"source": "manager_agent", "target": "emerald_agent"},
+    {"source": "manager_agent", "target": "enoch_agent"},
+    {"source": "manager_agent", "target": "codex_agent"},
+    {"source": "manager_agent", "target": "voynich_agent"},
+    {"source": "emerald_agent", "target": "output_node"},
+    {"source": "enoch_agent", "target": "output_node"},
+    {"source": "codex_agent", "target": "output_node"},
+    {"source": "voynich_agent", "target": "output_node"}
+  ]
+}
